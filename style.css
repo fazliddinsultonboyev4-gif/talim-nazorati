@@ -1,0 +1,545 @@
+
+/* =========================
+   ASOSIY SOZLAMALAR
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --blue: #0b3b82;
+    --dark-blue: #071d49;
+    --light-blue: #eaf2ff;
+    --white: #ffffff;
+    --text: #172b4d;
+    --gray: #718096;
+    --green: #16a36a;
+    --border: #e5eaf2;
+}
+
+body {
+    background: #f2f5fa;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 15px;
+    margin: 9px 0;
+    outline: none;
+    font-size: 15px;
+    background: var(--white);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(11, 59, 130, 0.08);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+
+/* =========================
+   SAHIFALAR
+========================= */
+
+.page {
+    width: 100%;
+    max-width: 520px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 22px 18px 35px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   BOSHLANG'ICH SAHIFA
+========================= */
+
+.welcome-page {
+    background: linear-gradient(
+        150deg,
+        #071d49,
+        #0b3b82,
+        #1765bd
+    );
+
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 25px;
+}
+
+.welcome-logo {
+    width: 125px;
+    height: 125px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.logo-book {
+    position: absolute;
+    font-size: 30px;
+    bottom: -10px;
+    right: -10px;
+}
+
+.welcome-page h1 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.welcome-page h3 {
+    font-size: 16px;
+    font-weight: normal;
+    opacity: 0.9;
+}
+
+.welcome-page p {
+    margin-top: 22px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.welcome-features {
+    width: 100%;
+    margin: 30px 0;
+    text-align: left;
+    line-height: 2.5;
+}
+
+.start-button {
+    width: 100%;
+    padding: 17px;
+    border-radius: 15px;
+    color: var(--blue);
+    background: white;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+
+/* =========================
+   TIL TANLASH
+========================= */
+
+#language-page {
+    text-align: center;
+    padding-top: 70px;
+}
+
+.illustration {
+    font-size: 65px;
+    margin: 25px 0;
+}
+
+#language-page h2,
+#register-page h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+#language-page p,
+#register-page p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.language-button {
+    width: 100%;
+    padding: 17px;
+    margin: 9px 0;
+    border-radius: 14px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+}
+
+.white-button {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.bottom-message {
+    margin-top: 50px;
+    color: var(--gray);
+}
+
+
+/* =========================
+   RO'YXATDAN O'TISH
+========================= */
+
+#register-page {
+    text-align: center;
+    padding-top: 45px;
+}
+
+#register-page input {
+    text-align: left;
+}
+
+.primary-button {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    padding: 16px;
+    border-radius: 13px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   YUQORI QISM
+========================= */
+
+.app-header {
+    background: linear-gradient(120deg, #071d49, #1255a5);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.app-header h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.app-header span {
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+
+/* =========================
+   PROFIL KARTASI
+========================= */
+
+.profile-card {
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 18px rgba(20, 40, 80, 0.06);
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: var(--light-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+}
+
+.profile-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.profile-info p {
+    font-size: 13px;
+    color: var(--gray);
+    margin-bottom: 7px;
+}
+
+.active-status {
+    display: inline-block;
+    color: var(--green);
+    background: #e7f8ef;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+
+/* =========================
+   ASOSIY MENYU
+========================= */
+
+.section-title {
+    margin: 20px 0 15px;
+    font-size: 18px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.menu-card {
+    background: white;
+    min-height: 115px;
+    border-radius: 17px;
+    padding: 16px 8px;
+    color: var(--text);
+    font-weight: bold;
+    box-shadow: 0 3px 15px rgba(20, 40, 80, 0.05);
+    border: 1px solid #edf0f5;
+}
+
+.menu-card span {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   SAHIFA SARLAVHASI
+========================= */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.page-header button {
+    width: 43px;
+    height: 43px;
+    background: white;
+    color: var(--blue);
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.page-header h2 {
+    font-size: 21px;
+}
+
+
+/* =========================
+   JADVAL VA RO'YXATLAR
+========================= */
+
+.date-box {
+    background: white;
+    padding: 15px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+}
+
+.date-box button {
+    background: var(--light-blue);
+    color: var(--blue);
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+}
+
+.content-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-message {
+    background: white;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 15px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.success-message,
+.info-message {
+    background: #e9f8ef;
+    color: #147347;
+    padding: 15px;
+    border-radius: 13px;
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.info-message {
+    background: var(--light-blue);
+    color: var(--blue);
+}
+
+
+/* =========================
+   DAVOMAT TUGMALARI
+========================= */
+
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-buttons button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 12px;
+    background: white;
+    color: var(--text);
+}
+
+.tab-buttons .active-tab {
+    background: var(--blue);
+    color: white;
+}
+
+
+/* =========================
+   MUROJAAT
+========================= */
+
+#appeals-page label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+.file-label {
+    display: block;
+    background: white;
+    border: 1px dashed var(--blue);
+    padding: 16px;
+    border-radius: 13px;
+    color: var(--blue);
+}
+
+.file-label input {
+    margin-top: 12px;
+}
+
+
+/* =========================
+   ADMIN PANELI
+========================= */
+
+.admin-badge {
+    background: var(--light-blue);
+    color: var(--blue);
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   EGA PANELI
+========================= */
+
+.owner-banner {
+    background: linear-gradient(120deg, #071d49, #1255a5);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 18px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.owner-banner p {
+    font-size: 13px;
+    font-weight: normal;
+    margin-top: 10px;
+}
+
+.owner-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.owner-menu button {
+    background: white;
+    text-align: left;
+    padding: 18px;
+    border-radius: 14px;
+    color: var(--text);
+    font-weight: bold;
+    border: 1px solid var(--border);
+}
+
+
+/* =========================
+   BOSH SAHIFAGA QAYTISH
+========================= */
+
+.home-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 22px;
+    background: var(--blue);
+    color: white;
+    border-radius: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   KICHIK EKRANLAR
+========================= */
+
+@media (max-width: 360px) {
+    .page {
+        padding: 17px 13px 30px;
+    }
+
+    .welcome-page h1 {
+        font-size: 25px;
+    }
+
+    .menu-card {
+        min-height: 105px;
+        font-size: 13px;
+    }
+}

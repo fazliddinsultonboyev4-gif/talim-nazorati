@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071d49">
+
+    <title>Ta'lim Nazorati</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+    <!-- 1. BOSHLANG'ICH SAHIFA -->
+    <section id="welcome-page" class="page welcome-page">
+
+        <div class="welcome-logo">
+            🎓
+            <div class="logo-book">📖</div>
+        </div>
+
+        <h1>Ta'lim Nazorati</h1>
+        <h3>Universitet uchun yagona platforma</h3>
+
+        <p>
+            Universitetdagi ta'lim jarayoningizni
+            qulay va oson boshqaring!
+        </p>
+
+        <div class="welcome-features">
+            <div>✅ Dars jadvali va davomat</div>
+            <div>✅ Fanlar va o'qituvchilar</div>
+            <div>✅ Murojaatlar va takliflar</div>
+        </div>
+
+        <button class="start-button" onclick="showPage('language-page')">
+            Boshlash 🚀
+        </button>
+
+    </section>
+
+
+    <!-- 2. TIL TANLASH -->
+    <section id="language-page" class="page hidden">
+
+        <div class="illustration">🌐</div>
+
+        <h2>Tilni tanlang</h2>
+        <p>Please select language</p>
+
+        <button class="language-button" onclick="setLanguage('uz')">
+            🇺🇿 O'zbekcha
+        </button>
+
+        <button class="language-button white-button" onclick="setLanguage('ru')">
+            🇷🇺 Русский
+        </button>
+
+        <button class="language-button white-button" onclick="setLanguage('en')">
+            🇬🇧 English
+        </button>
+
+        <div class="bottom-message">
+            🎓 Ta'lim — kelajak kalitidir!
+        </div>
+
+    </section>
+
+
+    <!-- 3. RO'YXATDAN O'TISH -->
+    <section id="register-page" class="page hidden">
+
+        <div class="illustration">👨‍🎓</div>
+
+        <h2>Universitet tizimiga kirish</h2>
+
+        <p>Talabalik ma'lumotlaringizni kiriting</p>
+
+        <input
+            type="text"
+            id="student-name"
+            placeholder="F.I.Sh."
+        >
+
+        <input
+            type="text"
+            id="student-number"
+            placeholder="Talaba raqami"
+        >
+
+        <input
+            type="text"
+            id="student-code"
+            placeholder="Ro'yxatdan o'tish kodi"
+        >
+
+        <button class="primary-button" onclick="registerStudent()">
+            Davom etish ➜
+        </button>
+
+    </section>
+
+
+    <!-- 4. BOSH SAHIFA -->
+    <section id="home-page" class="page hidden">
+
+        <header class="app-header">
+            <h2>Ta'lim Nazorati</h2>
+            <span>🎓 Universitet tizimi</span>
+        </header>
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">👨‍🎓</div>
+
+            <div class="profile-info">
+                <h3 id="profile-name">Talaba</h3>
+                <p id="profile-group">Guruh: --</p>
+                <span class="active-status">Faol</span>
+            </div>
+
+        </div>
+
+        <h3 class="section-title">📢 Asosiy menyu</h3>
+
+        <div class="menu-grid">
+
+            <button class="menu-card" onclick="showPage('schedule-page')">
+                <span>📅</span>
+                Dars jadvali
+            </button>
+
+            <button class="menu-card" onclick="showPage('attendance-page')">
+                <span>✅</span>
+                Davomat
+            </button>
+
+            <button class="menu-card" onclick="showPage('subjects-page')">
+                <span>📚</span>
+                Fanlar
+            </button>
+
+            <button class="menu-card" onclick="showPage('appeals-page')">
+                <span>📄</span>
+                Murojaatlar
+            </button>
+
+            <button class="menu-card" onclick="showPage('suggestions-page')">
+                <span>💡</span>
+                Takliflar
+            </button>
+
+            <button class="menu-card" onclick="showPage('complaints-page')">
+                <span>🛡️</span>
+                Shikoyatlar
+            </button>
+
+        </div>
+
+        <button class="home-button" onclick="showPage('home-page')">
+            🏠 Bosh sahifa
+        </button>
+
+    </section>
+
+
+    <!-- 5. DARS JADVALI -->
+    <section id="schedule-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Dars jadvali</h2>
+        </div>
+
+        <div class="date-box">
+            <button>❮</button>
+            <span id="schedule-date">Bugungi darslar</span>
+            <button>❯</button>
+        </div>
+
+        <div id="schedule-list" class="content-list">
+            <div class="empty-message">
+                Dars jadvali ma'lumotlari yuklanmoqda...
+            </div>
+        </div>
+
+        <div class="success-message">
+            ✅ Dars jadvali muntazam yangilanadi!
+        </div>
+
+    </section>
+
+
+    <!-- 6. DAVOMAT -->
+    <section id="attendance-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Davomat</h2>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="active-tab">Bugungi</button>
+            <button>Oldingi kunlar</button>
+        </div>
+
+        <div id="attendance-list" class="content-list">
+            <div class="empty-message">
+                Davomat ma'lumotlari yuklanmoqda...
+            </div>
+        </div>
+
+        <div class="info-message">
+            ℹ️ Davomat ma'lumotlari universitet tizimidan olinadi.
+        </div>
+
+    </section>
+
+
+    <!-- 7. FANLAR -->
+    <section id="subjects-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Fanlar ma'lumotlari</h2>
+        </div>
+
+        <div id="subjects-list" class="content-list">
+            <div class="empty-message">
+                Fanlar ma'lumotlari yuklanmoqda...
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- 8. MUROJAAT -->
+    <section id="appeals-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Murojaat qilish</h2>
+        </div>
+
+        <label>Murojaatingizni yozing</label>
+
+        <textarea
+            id="appeal-text"
+            placeholder="Murojaat matni..."
+        ></textarea>
+
+        <label class="file-label">
+            📎 Fayl qo'shish (ixtiyoriy)
+            <input type="file" id="appeal-file">
+        </label>
+
+        <button class="primary-button" onclick="sendAppeal()">
+            ➤ Yuborish
+        </button>
+
+        <div class="info-message">
+            🛡️ Murojaatingiz bir vaqtda bot egasi va
+            barcha faol adminlarga yuboriladi.
+        </div>
+
+    </section>
+
+
+    <!-- 9. TAKLIFLAR -->
+    <section id="suggestions-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Taklif yuborish</h2>
+        </div>
+
+        <textarea id="suggestion-text" placeholder="Taklifingizni yozing..."></textarea>
+
+        <button class="primary-button" onclick="sendSuggestion()">
+            ➤ Yuborish
+        </button>
+
+    </section>
+
+
+    <!-- 10. SHIKOYATLAR -->
+    <section id="complaints-page" class="page hidden">
+
+        <div class="page-header">
+            <button onclick="showPage('home-page')">←</button>
+            <h2>Shikoyat yuborish</h2>
+        </div>
+
+        <textarea id="complaint-text" placeholder="Shikoyatingizni yozing..."></textarea>
+
+        <button class="primary-button" onclick="sendComplaint()">
+            ➤ Yuborish
+        </button>
+
+    </section>
+
+
+    <!-- 11. ADMIN PANELI -->
+    <section id="admin-page" class="page hidden">
+
+        <header class="app-header">
+            <h2>Admin Panel</h2>
+            <span>Ta'lim Nazorati</span>
+        </header>
+
+        <div class="admin-badge">ADMIN</div>
+
+        <div class="menu-grid">
+
+            <button class="menu-card">🎓<br>Talabalar</button>
+            <button class="menu-card">👨‍🏫<br>O'qituvchilar</button>
+            <button class="menu-card">📚<br>Guruhlar</button>
+            <button class="menu-card">✅<br>Davomat</button>
+            <button class="menu-card">📄<br>Murojaatlar</button>
+            <button class="menu-card">💡<br>Takliflar</button>
+            <button class="menu-card">🛡️<br>Shikoyatlar</button>
+            <button class="menu-card">📊<br>Statistika</button>
+
+        </div>
+
+        <button class="home-button" onclick="showPage('home-page')">
+            🏠 Bosh sahifa
+        </button>
+
+    </section>
+
+
+    <!-- 12. EGA PANELI -->
+    <section id="owner-page" class="page hidden">
+
+        <header class="app-header">
+            <h2>👑 Ega Paneli</h2>
+            <span>Maxsus boshqaruv paneli</span>
+        </header>
+
+        <div class="owner-banner">
+            👑 BOT EGASI
+            <p>To'liq boshqaruv imkoniyatlari</p>
+        </div>
+
+        <div class="owner-menu">
+
+            <button>👤 Adminni tayinlash</button>
+            <button>📩 Murojaatlarni kuzatish</button>
+            <button>👥 Barcha guruhlar</button>
+            <button>⚙️ Bot sozlamalari</button>
+            <button>📊 Statistika</button>
+
+        </div>
+
+        <button class="home-button" onclick="showPage('home-page')">
+            🏠 Bosh sahifa
+        </button>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
